@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "schelling-multilayer-sim"
+version = "0.1.0"
+description = "Multi-layer Schelling-style segregation simulations + analysis plots."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Your Name" }]
+dependencies = [
+  "numpy>=1.24",
+  "matplotlib>=3.7",
+  "pillow>=10.0",
+  "pandas>=2.0",
+  "joblib>=1.3",
+  "tqdm>=4.66",
+]
+
+# Jeśli chcesz uruchamiać jako komendy:
+# - schelling-run -> odpala symulację (wymaga, żebyś miał funkcję main() w schelling_sim/main.py)
+# - schelling-analyze -> odpala analizę/ploty (np. schelling_sim/analyze.py)
+[project.scripts]
+schelling-run = "schelling_sim.run:main"
+schelling-analyze = "schelling_sim.analyze:main"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.6",
+  "black>=24.0",
+  "mypy>=1.10",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]  # długie linie zostawiamy blackowi / wykresom
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["schelling_sim"]
